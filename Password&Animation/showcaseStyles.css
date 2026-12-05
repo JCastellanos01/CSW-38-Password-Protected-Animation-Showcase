@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scrollbar-width: none;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: moccasin;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+#spriteCanvas {
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+#img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;   
+}
+
+.images {
+    height: auto;
+    margin: 18px;
+    vertical-align: middle;
+}
+
+.images:hover {
+    animation: bouncingImage 1s ease-in-out infinite alternate;
+}
+
+@keyframes bouncingImage {
+    0% {
+        transform: translateY(0px) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+.info {
+    font-size: 23px;
+}
+
+#glowingText {
+    animation: pulsingGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulsingGlow {
+    0% {
+        text-shadow: none,
+                     0 0 10px #82b5f0;
+    }
+
+    100% {
+        text-shadow: 0 0 15px #00d4ff,
+                     0 0 20px #10abca;
+    }
+}
+
+#cursor {
+    color: black;
+    animation: cursorBlink 1.6s linear infinite;
+}
+
+@keyframes cursorBlink {
+    0% {
+        opacity: 100%;
+    }
+
+    50% {
+        opacity: 50%;
+    }
+
+    100% {
+        opacity: 0%;
+    }
+}
+
+#hint {
+    font-weight: bold;
+}
+
+/* Mobile Styles*/
+@media only screen and (max-width: 480px) {
+    body {
+        min-width: 300px;
+    }
+
+    h1 {
+        font-size: 0.96em;
+    }
+
+    .info {
+        font-size: 1em;
+        width: 85%;
+    }
+
+    #hint {
+        font-size: 0.8em;
+        width: 85%;
+        text-align: center;
+    }
+
+    .images {
+        width: 43%;
+        max-width: 220px;
+    }
+
+    #metroidImage {
+        width: 47%;
+        max-width: 230px;
+    }
+}
+
+/* Tablet Styles */
+@media only screen and (min-width: 481px) and (max-width: 768px) {
+    h1 {
+        font-size: 4.2vw;
+    }
+
+    .info {
+        width: 80%;
+        max-width: 650px;
+        font-size: 3vw;
+    }
+
+    #hint {
+        font-size: 1em;
+    }
+
+    .images {
+        width: 40%;
+        max-width: 320px;
+    }
+
+    #metroidImage {
+        width: 44.4%;
+        max-width: 330px;
+    }
+}
+
+/* Desktop Styles*/
+@media only screen and (min-width: 769px) {
+    .info {
+        width: 90%;
+        max-width: 850px;
+    }
+
+    #hint {
+        font-size: 1.3em;
+    }
+
+    .images {
+        width: 44%;
+        max-width: 540px;
+    }
+
+    #metroidImage {
+        width: 48.5%;
+        max-width: 530px;
+    }
+}
